@@ -8,6 +8,13 @@ Zero-dependency Node.js 22 CLI, library, and Cloudflare Worker for JSON Schema /
 - **CLI (`bin/cli.mjs`)**: `contract-diff validate <schema> <data>` and `contract-diff diff <old> <new> [--json]`.
 - **Cloudflare Worker (`worker/index.mjs`)**: `GET /health`, `POST /validate`, `POST /diff`.
 
+## Install
+```bash
+npm install -g contract-diff
+# or run from source with Node 22+
+node bin/cli.mjs --help
+```
+
 ## Quick Start
 ```bash
 npm test
