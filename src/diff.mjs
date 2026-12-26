@@ -19,7 +19,6 @@ export function diffSchemas(oldSchema, newSchema, path = '$') {
     return { breaking, nonBreaking, hasBreaking: breaking.length > 0 };
   }
 
-  // Type narrowing check
   const oldTypes = normalizeType(oldSchema.type);
   const newTypes = normalizeType(newSchema.type);
   if (oldTypes.length > 0 && newTypes.length > 0) {
@@ -41,7 +40,6 @@ export function diffSchemas(oldSchema, newSchema, path = '$') {
     }
   }
 
-  // Required properties check
   const oldReq = new Set(oldSchema.required || []);
   const newReq = new Set(newSchema.required || []);
   for (const req of newReq) {
@@ -63,7 +61,6 @@ export function diffSchemas(oldSchema, newSchema, path = '$') {
     }
   }
 
-  // Enum values check
   if (Array.isArray(oldSchema.enum) && Array.isArray(newSchema.enum)) {
     const newSet = new Set(newSchema.enum.map((v) => JSON.stringify(v)));
     const oldSet = new Set(oldSchema.enum.map((v) => JSON.stringify(v)));
@@ -87,7 +84,6 @@ export function diffSchemas(oldSchema, newSchema, path = '$') {
     }
   }
 
-  // Numeric/string constraint tightening
   if (newSchema.minimum !== undefined && (oldSchema.minimum === undefined || newSchema.minimum > oldSchema.minimum)) {
     breaking.push({ path, kind: 'minimum_tightened', message: `minimum tightened to ${newSchema.minimum}` });
   }
@@ -101,7 +97,6 @@ export function diffSchemas(oldSchema, newSchema, path = '$') {
     breaking.push({ path, kind: 'maxLength_tightened', message: `maxLength tightened to ${newSchema.maxLength}` });
   }
 
-  // Properties recursion
   const oldProps = oldSchema.properties || {};
   const newProps = newSchema.properties || {};
   for (const key of Object.keys(oldProps)) {
@@ -127,7 +122,6 @@ export function diffSchemas(oldSchema, newSchema, path = '$') {
     }
   }
 
-  // Array items recursion
   if (oldSchema.items && newSchema.items) {
     const sub = diffSchemas(oldSchema.items, newSchema.items, `${path}[]`);
     breaking.push(...sub.breaking);
