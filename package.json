@@ -1,0 +1,17 @@
+{
+  "name": "contract-diff",
+  "version": "0.1.0",
+  "description": "Zero-dependency JSON Schema / OpenAPI contract validator and breaking-change diff CLI & Worker",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "contract-diff": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}
